@@ -102,7 +102,7 @@ FEInterpolation *Beam3d :: giveInterpolation() const { return & interp; }
 void
 Beam3d :: computeBmatrixAt(GaussPoint *gp, FloatMatrix &answer, int li, int ui)
 // Returns the strain matrix of the receiver.
-// eeps = {\eps_x, \gamma_xz, \gamma_xy, \der{phi_x}{x}, \kappa_y, \kappa_z}^T
+// eeps = {\eps_x, \gamma_xy, \gamma_xz, \der{phi_x}{x}, \kappa_y, \kappa_z}^T
 {
     double l, ksi, kappay, kappaz, c1y, c1z;
     TimeStep *tStep = this->domain->giveEngngModel()->giveCurrentStep();
@@ -120,15 +120,15 @@ Beam3d :: computeBmatrixAt(GaussPoint *gp, FloatMatrix &answer, int li, int ui)
     answer.at(1, 1) =  -1. / l;
     answer.at(1, 7) =   1. / l;
 
-    answer.at(2, 3) =   ( -2. * kappay ) / ( l * c1y );
-    answer.at(2, 5) =   kappay / ( c1y );
-    answer.at(2, 9) =   2. * kappay / ( l * c1y );
-    answer.at(2, 11) =  kappay / ( c1y );
+    answer.at(3, 3) =   ( -2. * kappay ) / ( l * c1y );
+    answer.at(3, 5) =   kappay / ( c1y );
+    answer.at(3, 9) =   2. * kappay / ( l * c1y );
+    answer.at(3, 11) =  kappay / ( c1y );
 
-    answer.at(3, 2) =   ( -2. * kappaz ) / ( l * c1z );
-    answer.at(3, 6) =   -kappaz / ( c1z );
-    answer.at(3, 8) =   2. * kappaz / ( l * c1z );
-    answer.at(3, 12) =  -kappaz / ( c1z );
+    answer.at(2, 2) =   ( -2. * kappaz ) / ( l * c1z );
+    answer.at(2, 6) =   -kappaz / ( c1z );
+    answer.at(2, 8) =   2. * kappaz / ( l * c1z );
+    answer.at(2, 12) =  -kappaz / ( c1z );
 
 
     answer.at(4, 4) =  -1. / l;

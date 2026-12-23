@@ -67,7 +67,7 @@ LIBeam3d :: LIBeam3d(int n, Domain *aDomain) : StructuralElement(n, aDomain)
 void
 LIBeam3d :: computeBmatrixAt(GaussPoint *gp, FloatMatrix &answer, int li, int ui)
 // Returns the strain matrix of the receiver.
-// eeps = {\eps_x, \gamma_xz, \gamma_xy, \der{phi_x}{x}, \kappa_y, \kappa_z}^T
+// eeps = {\eps_x, \gamma_xy, \gamma_xz, \der{phi_x}{x}, \kappa_y, \kappa_z}^T
 {
     double l, ksi, n1, n2, n1x, n2x;
 
@@ -85,15 +85,15 @@ LIBeam3d :: computeBmatrixAt(GaussPoint *gp, FloatMatrix &answer, int li, int ui
     answer.at(1, 1) =  -1. / l;
     answer.at(1, 7) =   1. / l;
 
-    answer.at(2, 3)  = n1x;
-    answer.at(2, 5)  = n1;
-    answer.at(2, 9)  = n2x;
-    answer.at(2, 11) = n2;
+    answer.at(3, 3)  = n1x;
+    answer.at(3, 5)  = n1;
+    answer.at(3, 9)  = n2x;
+    answer.at(3, 11) = n2;
 
-    answer.at(3, 2)  = n1x;
-    answer.at(3, 6)  = -n1;
-    answer.at(3, 8)  = n2x;
-    answer.at(3, 12) = -n2;
+    answer.at(2, 2)  = n1x;
+    answer.at(2, 6)  = -n1;
+    answer.at(2, 8)  = n2x;
+    answer.at(2, 12) = -n2;
 
     answer.at(4, 4)  =  -1. / l;
     answer.at(4, 10) =   1. / l;
